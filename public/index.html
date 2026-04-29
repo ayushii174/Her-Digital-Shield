@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Her Digital Shield</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <meta name="theme-color" content="#0F172A">
+    <!-- Safari / iOS Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Her Shield">
+    <!-- Chrome Meta Tags -->
+    <meta name="application-name" content="Her Shield">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 10 L10 30 L10 60 C10 80 30 90 50 100 C70 90 90 80 90 60 L90 30 Z' fill='%2306B6D4'/><path d='M50 20 L20 38 L20 60 C20 75 35 83 50 90 C65 83 80 75 80 60 L80 38 Z' fill='%230F172A'/><circle cx='50' cy='55' r='15' fill='%23EF4444'/></svg>">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1 id="header-brand" class="hidden" style="display: flex; align-items: center; gap: 10px; transition: opacity 0.5s;">
+                <svg width="24" height="24" viewBox="0 0 100 100">
+                    <path d="M50 10 L10 30 L10 60 C10 80 30 90 50 100 C70 90 90 80 90 60 L90 30 Z" fill="#06B6D4"/>
+                    <path d="M50 20 L20 38 L20 60 C20 75 35 83 50 90 C65 83 80 75 80 60 L80 38 Z" fill="#0F172A"/>
+                    <circle cx="50" cy="55" r="15" fill="#EF4444"/>
+                </svg>
+                <span id="header-brand-text">Her Shield</span>
+            </h1>
+            <div id="header-user-actions" class="header-actions hidden">
+                <div class="user-avatar" id="header-avatar">U</div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+            
+            <!-- SPLASH VIEW -->
+            <section id="view-splash" class="view active" style="height: 100%;">
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;">
+                    <div class="splash-logo">
+                        <svg width="100" height="100" viewBox="0 0 100 100">
+                            <path d="M50 10 L10 30 L10 60 C10 80 30 90 50 100 C70 90 90 80 90 60 L90 30 Z" fill="#06B6D4"/>
+                            <path d="M50 20 L20 38 L20 60 C20 75 35 83 50 90 C65 83 80 75 80 60 L80 38 Z" fill="#0F172A"/>
+                            <circle cx="50" cy="55" r="15" fill="#EF4444"/>
+                        </svg>
+                    </div>
+                    <h1 class="splash-title">Her Shield</h1>
+                </div>
+            </section>
+
+            <!-- LOGIN VIEW -->
+            <section id="view-login" class="view" style="height: 100%;">
+                <div class="login-container" id="login-container" style="display: flex; flex-direction: column; justify-content: center; height: 100%;">
+                    <h2 class="section-title" style="text-align: center;">Welcome Back</h2>
+                    <p class="section-description" style="text-align: center;">Please login to access your shield.</p>
+                    <div class="glass-card">
+                        <form id="login-form">
+                            <div id="login-error-msg" style="color: #EF4444; font-size: 0.9rem; text-align: center; margin-bottom: 15px; display: none; background: rgba(239, 68, 68, 0.1); padding: 8px; border-radius: 6px;"></div>
+                            <div class="form-group">
+                                <label for="login-email">Email or Username</label>
+                                <input type="text" id="login-email" placeholder="Enter your detail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="login-pin">Security PIN</label>
+                                <input type="password" id="login-pin" placeholder="Enter your PIN" required>
+                            </div>
+                            <button type="submit" class="primary-btn" style="margin-top: 10px;">Login</button>
+                        </form>
+                    </div>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <span style="color: var(--text-muted); font-size: 0.9rem;">New user?</span>
+                        <button type="button" id="go-to-signup" class="text-btn" style="color: var(--primary-btn); margin-left: 5px; background: none; border: none; cursor: pointer; font-weight: 600;">Sign up here</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SIGNUP VIEW -->
+            <section id="view-signup" class="view" style="height: 100%;">
+                <div class="signup-container" id="signup-container" style="display: flex; flex-direction: column; justify-content: center; height: 100%;">
+                    <div class="glass-card" style="width: 100%;">
+                        <form id="signup-form">
+                            <div class="form-group">
+                                <label for="signup-name">Full Name</label>
+                                <input type="text" id="signup-name" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="signup-email">Email</label>
+                                <input type="email" id="signup-email" placeholder="Enter your email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="signup-phone">Phone Number</label>
+                                <input type="tel" id="signup-phone" placeholder="Enter your number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="signup-pin">Security PIN</label>
+                                <input type="password" id="signup-pin" placeholder="Create a 4-digit PIN" required>
+                            </div>
+                            <button type="submit" class="primary-btn" style="margin-top: 10px;">Sign Up</button>
+                        </form>
+                    </div>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <span style="color: var(--text-muted); font-size: 0.9rem;">Already have an account?</span>
+                        <button type="button" id="go-to-login" class="text-btn" style="color: var(--primary-btn); margin-left: 5px; background: none; border: none; cursor: pointer; font-weight: 600;">Login here</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HOME VIEW -->
+            <section id="view-home" class="view">
+                <div class="home-header" style="text-align: center; margin-bottom: 30px; padding-top: 20px;">
+                    <h2 id="home-greeting" style="font-size: 1.8rem;">Stay Safe!</h2>
+                    <p style="color: var(--text-muted);">Your shield is active and ready.</p>
+                </div>
+
+                <div class="sos-container" style="height: auto; margin-bottom: 40px;">
+                    <p class="sos-subtitle" style="margin-bottom: 30px;">Tap instantly to send your SOS and location to emergency contacts.</p>
+                    <div class="sos-button-wrapper">
+                        <div class="sos-ring"></div>
+                        <div class="sos-ring ring-delay"></div>
+                        <button id="sos-btn" class="sos-button">
+                            <span>SOS</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="location-card glass-card" style="text-align: center; margin-bottom: 20px;">
+                    <h4 style="margin-bottom: 10px; font-size: 1.1rem;">
+                        <i class="fa-solid fa-location-crosshairs" style="color: var(--primary-btn);"></i> Your Location
+                    </h4>
+                    <p id="current-location-text" style="font-size: 0.95rem; color: var(--text-muted);">Locating... (Requires permission)</p>
+                </div>
+
+                <!-- QUICK ACTIONS -->
+                <div class="quick-actions" style="display: flex; gap: 15px;">
+                    <button id="siren-btn" class="glass-card" style="flex: 1; padding: 15px; border: 1px solid rgba(255,255,255,0.1); background: rgba(30,41,59,0.8); cursor: pointer; color: white;">
+                        <i class="fa-solid fa-bell-on" style="font-size: 1.5rem; color: #F59E0B; margin-bottom: 8px;"></i>
+                        <div style="font-weight: 600;">Remote Siren</div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Alert Contacts</div>
+                    </button>
+                    <button id="fakecall-btn" class="glass-card" style="flex: 1; padding: 15px; border: 1px solid rgba(255,255,255,0.1); background: rgba(30,41,59,0.8); cursor: pointer; color: white;">
+                        <i class="fa-solid fa-phone-volume" style="font-size: 1.5rem; color: #10B981; margin-bottom: 8px;"></i>
+                        <div style="font-weight: 600;">Fake Call</div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Incoming alert</div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- CYBER HELP VIEW -->
+            <section id="view-help" class="view">
+                <h2 class="section-title">Cyber Help</h2>
+                <p class="section-description">Resources and guidance for digital emergencies.</p>
+                
+                <div class="accordion-container">
+                    <!-- Harassment -->
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span><i class="fa-solid fa-users-slash"></i> Online Harassment</span>
+                            <i class="fa-solid fa-chevron-down Chevron"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <h4>What to do:</h4>
+                            <ul>
+                                <li>Do not engage or respond to the harasser.</li>
+                                <li>Take screenshots of messages, profiles, and URLs.</li>
+                                <li>Block the user and report them on the platform.</li>
+                            </ul>
+                            <h4>Where to report:</h4>
+                            <p>File a complaint at <a href="https://cybercrime.gov.in" target="_blank">cybercrime.gov.in</a></p>
+                        </div>
+                    </div>
+
+                    <!-- Fraud -->
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span><i class="fa-solid fa-money-bill-wave"></i> Financial Fraud</span>
+                            <i class="fa-solid fa-chevron-down Chevron"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <h4>What to do:</h4>
+                            <ul>
+                                <li>Immediately call your bank to block the affected cards/accounts.</li>
+                                <li>Note down transaction IDs and exact timings.</li>
+                            </ul>
+                            <h4>Where to report:</h4>
+                            <p>Call the National Cyber Crime Helpline: <strong>1930</strong></p>
+                            <p>File a complaint at <a href="https://cybercrime.gov.in" target="_blank">cybercrime.gov.in</a></p>
+                        </div>
+                    </div>
+
+                    <!-- Blackmail -->
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span><i class="fa-solid fa-camera-retro"></i> Blackmail / Sextortion</span>
+                            <i class="fa-solid fa-chevron-down Chevron"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <h4>What to do:</h4>
+                            <ul>
+                                <li>Do not pay the ransom. They will likely ask for more.</li>
+                                <li>Deactivate your social media temporarily to stop them from reaching your contacts.</li>
+                                <li>Preserve all chat histories and payment demands.</li>
+                            </ul>
+                            <h4>Where to report:</h4>
+                            <p>File a complaint at <a href="https://cybercrime.gov.in" target="_blank">cybercrime.gov.in</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Complaint Generator -->
+                <div class="complaint-generator glass-card">
+                    <h3><i class="fa-solid fa-file-signature"></i> Complaint Generator</h3>
+                    <p>Quickly generate a text template for filing a report.</p>
+                    
+                    <form id="complaint-form">
+                        <div class="form-group">
+                            <label for="c-name">Victim Name</label>
+                            <input type="text" id="c-name" placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="c-date">Date of Incident</label>
+                            <input type="date" id="c-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="c-desc">Incident Description</label>
+                            <textarea id="c-desc" rows="3" placeholder="Briefly what happened..."></textarea>
+                        </div>
+                        <button type="button" id="generate-btn" class="primary-btn">Generate & Copy Report</button>
+                    </form>
+                    <div id="copy-success" class="hidden">
+                        <i class="fa-solid fa-circle-check"></i> Copied to clipboard!
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROFILE VIEW -->
+            <section id="view-profile" class="view">
+                
+                <div id="user-profile-details" class="user-profile-card glass-card hidden">
+                    <!-- JS injects user info here -->
+                </div>
+
+                <h2 class="section-title">Emergency Contacts</h2>
+                <p class="section-description">These contacts will receive your SOS message and location.</p>
+                
+                <div class="add-contact card">
+                    <h3>Add New Contact</h3>
+                    <form id="add-contact-form">
+                        <div class="form-group">
+                            <input type="text" id="contact-name" placeholder="Contact Name (e.g. Mom)" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="contact-phone" placeholder="Phone Number" required>
+                        </div>
+                        <button type="submit" class="primary-btn">Add Contact</button>
+                    </form>
+                </div>
+
+                <div class="contacts-list" id="contacts-list">
+                    <!-- Contacts will be injected here via JS -->
+                </div>
+            </section>
+
+            <!-- REPORTS VIEW -->
+            <section id="view-reports" class="view">
+                <h2 class="section-title">Saved Reports</h2>
+                <p class="section-description">History of generated cyber crime complaints.</p>
+                <div id="reports-list" class="reports-list">
+                    <!-- Reports will be injected here via JS -->
+                    <p class="empty-state">No reports generated yet.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav id="bottom-nav" class="bottom-nav" style="display: none;">
+            <button class="nav-item active" data-target="view-home">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" data-target="view-help">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Cyber Help</span>
+            </button>
+            <button class="nav-item" data-target="view-reports">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Reports</span>
+            </button>
+            <button class="nav-item" data-target="view-profile">
+                <i class="fa-solid fa-address-book"></i>
+                <span>Contacts</span>
+            </button>
+        </nav>
+
+        <!-- Fake Call UI Overlay -->
+        <div id="fake-call-overlay">
+            <div style="text-align: center;">
+                <h2 style="color: white; font-size: 2.2rem; font-weight: 400;">Dad</h2>
+                <p style="color: #bbb; font-size: 1.1rem; margin-top: 10px;" id="fake-call-status">Mobile... detecting connection</p>
+            </div>
+            
+            <div style="width: 120px; height: 120px; border-radius: 50%; background: #333; display: flex; align-items: center; justify-content: center; margin-top: 20px;">
+                <i class="fa-solid fa-user" style="font-size: 4rem; color: #fff;"></i>
+            </div>
+            
+            <div style="display: flex; gap: 40px; margin-top: 40px; width: 100%; justify-content: center;">
+                <div style="text-align: center;">
+                    <button id="fake-call-decline" style="width: 70px; height: 70px; border-radius: 50%; background: #ef4444; border: none; color: white; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: transform 0.2s;">
+                        <i class="fa-solid fa-phone-slash" style="font-size: 1.8rem;"></i>
+                    </button>
+                    <p style="color: white; margin-top: 10px; font-size: 0.9rem;">Decline</p>
+                </div>
+                <div style="text-align: center;">
+                    <button id="fake-call-accept" style="width: 70px; height: 70px; border-radius: 50%; background: #10b981; border: none; color: white; display: flex; justify-content: center; align-items: center; cursor: pointer; animation: pulseCall 1.5s infinite;">
+                        <i class="fa-solid fa-phone" style="font-size: 1.8rem;"></i>
+                    </button>
+                    <p style="color: white; margin-top: 10px; font-size: 0.9rem;">Accept</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="client.js"></script>
+</body>
+</html>
