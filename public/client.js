@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     /* --- AUTH & PROFILE LOGIC --- */
-    const splashView = document.getElementById('view-splash');
+    const landingView = document.getElementById('view-landing');
     const loginView = document.getElementById('view-login');
     const signupView = document.getElementById('view-signup');
     const homeView = document.getElementById('view-home');
@@ -14,27 +14,91 @@ document.addEventListener('DOMContentLoaded', () => {
     const userActions = document.getElementById('header-user-actions');
     const headerAvatar = document.getElementById('header-avatar');
     
-    /* --- SPLASH LOGIC --- */
-    setTimeout(() => {
-        if (splashView) {
-            splashView.classList.remove('active');
-            
-            // We'll manage header brand visibility per-view now
-            const brandText = document.getElementById('header-brand-text');
-            
-            const profileStr = localStorage.getItem('hds_user_profile');
-            if (headerBrand) headerBrand.classList.remove('hidden');
-            if (brandText) brandText.style.display = 'inline';
+    /* --- LANDING LOGIC --- */
+    const mainAppContainer = document.getElementById('main-app-container');
+    const landingJoinBtn = document.getElementById('landing-join-btn');
+    const landingExploreBtn = document.getElementById('landing-explore-btn');
+    const landingLoginBtn = document.getElementById('landing-login-btn');
 
-            if (profileStr) {
-                // Existing user to show the login page
-                loginView.classList.add('active');
+    function enterApp(targetView) {
+        if (landingView) landingView.classList.remove('active');
+        if (mainAppContainer) mainAppContainer.style.display = 'flex';
+        
+        const profileStr = localStorage.getItem('hds_user_profile');
+        if (headerBrand) headerBrand.classList.remove('hidden');
+        
+        const brandText = document.getElementById('header-brand-text');
+        if (brandText) brandText.style.display = 'inline';
+
+        if (profileStr && targetView !== 'signup') {
+            // Existing user, show login page
+            loginView.classList.add('active');
+            signupView.classList.remove('active');
+        } else {
+            // New user, show signup page
+            signupView.classList.add('active');
+            loginView.classList.remove('active');
+        }
+    }
+
+    if (landingJoinBtn) landingJoinBtn.addEventListener('click', () => enterApp('signup'));
+    if (landingExploreBtn) landingExploreBtn.addEventListener('click', () => enterApp('signup'));
+    if (landingLoginBtn) landingLoginBtn.addEventListener('click', () => enterApp('login'));
+    
+    // Nav Links Logic
+    const linkHome = document.getElementById('landing-link-home');
+    const linkFeatures = document.getElementById('landing-link-features');
+    const linkSafety = document.getElementById('landing-link-safety');
+    const searchInput = document.getElementById('safety-search-input');
+
+    if (linkHome) {
+        linkHome.addEventListener('click', (e) => {
+            e.preventDefault();
+            landingView.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+    if (linkFeatures) {
+        linkFeatures.addEventListener('click', (e) => {
+            e.preventDefault();
+            enterApp('signup');
+        });
+    }
+    if (linkSafety) {
+        linkSafety.addEventListener('click', (e) => {
+            e.preventDefault();
+            landingView.scrollTo({ top: 0, behavior: 'smooth' });
+            if (searchInput) searchInput.focus();
+        });
+    }
+
+    // Search Box Logic
+    const searchBtn = document.getElementById('safety-search-btn');
+    const searchResult = document.getElementById('safety-search-result');
+
+    if (searchBtn && searchInput && searchResult) {
+        function performSearch() {
+            const query = searchInput.value.toLowerCase().trim();
+            if (!query) return;
+            
+            searchResult.style.display = 'block';
+            if (query.includes('blackmail') || query.includes('sextortion')) {
+                searchResult.innerHTML = '<strong><i class="fa-solid fa-camera-retro"></i> Blackmail / Sextortion:</strong><br>Do not pay the ransom. Deactivate your social media temporarily. Preserve chat histories and report at cybercrime.gov.in.';
+            } else if (query.includes('harassment') || query.includes('abuse') || query.includes('bully')) {
+                searchResult.innerHTML = '<strong><i class="fa-solid fa-users-slash"></i> Online Harassment:</strong><br>Do not engage. Take screenshots of messages and URLs. Block the user and report them on the platform and cybercrime.gov.in.';
+            } else if (query.includes('fraud') || query.includes('money') || query.includes('bank') || query.includes('scam')) {
+                searchResult.innerHTML = '<strong><i class="fa-solid fa-money-bill-wave"></i> Financial Fraud:</strong><br>Immediately call National Cyber Crime Helpline at <strong>1930</strong> or your bank to block accounts. Note down transaction IDs.';
+            } else if (query.includes('fake') || query.includes('call') || query.includes('siren') || query.includes('stalk')) {
+                searchResult.innerHTML = '<strong><i class="fa-solid fa-phone-volume"></i> Physical Threat / Stalking:</strong><br>Use our App\'s Fake Call and Remote Siren features to quickly escape uncomfortable situations. Create an account to use these tools!';
             } else {
-                // New user to show signup page
-                signupView.classList.add('active');
+                searchResult.innerHTML = '<strong><i class="fa-solid fa-shield-halved"></i> General Safety Tip:</strong><br>Always stay vigilant. Never share sensitive information (OTP, PINs) online. Join us to access our full Cyber Help center and Complaint Generator.';
             }
         }
-    }, 2500);
+
+        searchBtn.addEventListener('click', performSearch);
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') performSearch();
+        });
+    }
     
     const navItems = document.querySelectorAll('.nav-item');
 

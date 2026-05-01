@@ -24,7 +24,67 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 10 L10 30 L10 60 C10 80 30 90 50 100 C70 90 90 80 90 60 L90 30 Z' fill='%2306B6D4'/><path d='M50 20 L20 38 L20 60 C20 75 35 83 50 90 C65 83 80 75 80 60 L80 38 Z' fill='%230F172A'/><circle cx='50' cy='55' r='15' fill='%23EF4444'/></svg>">
 </head>
 <body>
-    <div class="app-container">
+    <!-- LANDING VIEW -->
+    <section id="view-landing" class="landing-view active">
+        <nav class="landing-nav">
+            <div class="landing-brand">
+                <svg width="24" height="24" viewBox="0 0 100 100">
+                    <path d="M50 10 L10 30 L10 60 C10 80 30 90 50 100 C70 90 90 80 90 60 L90 30 Z" fill="#06B6D4"/>
+                    <path d="M50 20 L20 38 L20 60 C20 75 35 83 50 90 C65 83 80 75 80 60 L80 38 Z" fill="#0F172A"/>
+                    <circle cx="50" cy="55" r="15" fill="#EF4444"/>
+                </svg>
+                <span>Her Shield</span>
+            </div>
+            <div class="landing-links">
+                <a href="#" id="landing-link-home">Home</a>
+                <a href="#" id="landing-link-features">Features</a>
+                <a href="#" id="landing-link-safety">Safety Tips</a>
+            </div>
+            <button id="landing-join-btn" class="landing-btn-primary">Join Us</button>
+        </nav>
+        
+        <div class="landing-content">
+            <div class="landing-text-col">
+                <h1 class="landing-title">Connecting Women<br>Directly with <span class="text-highlight">Safety</span></h1>
+                <p class="landing-desc">Your personal shield against digital and physical threats. Quick SOS, fake calls, and cybercrime reporting. Quality protection you can trust.</p>
+                
+                <div class="landing-action-box">
+                    <input type="text" id="safety-search-input" placeholder="Search safety tips (e.g. blackmail, fake call, harassment)..." class="landing-input">
+                    <button id="safety-search-btn" class="landing-search-btn"><i class="fa-solid fa-search"></i></button>
+                </div>
+                
+                <div id="safety-search-result" style="display: none; margin-bottom: 30px; background: var(--glass-bg); padding: 15px; border-radius: 12px; border: 1px solid var(--primary-btn); color: var(--text-dark); font-size: 0.95rem;">
+                </div>
+                
+                <div class="landing-buttons">
+                    <button class="landing-btn-solid" id="landing-explore-btn">Explore Features &rarr;</button>
+                    <button class="landing-btn-outline" id="landing-login-btn">Emergency Dashboard &rarr;</button>
+                </div>
+                
+                <div class="landing-stats">
+                    <div class="stat-box">
+                        <h3>1000+</h3>
+                        <p>Protected Women</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>24/7</h3>
+                        <p>Active Shield</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3><i class="fa-solid fa-star" style="color: #F59E0B;"></i> 4.9</h3>
+                        <p>Avg Rating</p>
+                    </div>
+                </div>
+            </div>
+            <div class="landing-image-col">
+                <div class="landing-image-card">
+                    <img src="landing-illustration.png" alt="Safety Illustration" class="landing-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="app-container" id="main-app-container" style="display: none;">
         <header class="app-header">
             <h1 id="header-brand" class="hidden" style="display: flex; align-items: center; gap: 10px; transition: opacity 0.5s;">
                 <svg width="24" height="24" viewBox="0 0 100 100">
@@ -42,22 +102,10 @@
         <!-- Main Content Area -->
         <main id="main-content">
             
-            <!-- SPLASH VIEW -->
-            <section id="view-splash" class="view active" style="height: 100%;">
-                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;">
-                    <div class="splash-logo">
-                        <svg width="100" height="100" viewBox="0 0 100 100">
-                            <path d="M50 10 L10 30 L10 60 C10 80 30 90 50 100 C70 90 90 80 90 60 L90 30 Z" fill="#06B6D4"/>
-                            <path d="M50 20 L20 38 L20 60 C20 75 35 83 50 90 C65 83 80 75 80 60 L80 38 Z" fill="#0F172A"/>
-                            <circle cx="50" cy="55" r="15" fill="#EF4444"/>
-                        </svg>
-                    </div>
-                    <h1 class="splash-title">Her Shield</h1>
-                </div>
-            </section>
+            <!-- SPLASH VIEW (Removed, replaced by Landing) -->
 
             <!-- LOGIN VIEW -->
-            <section id="view-login" class="view" style="height: 100%;">
+            <section id="view-login" class="view active" style="height: 100%;">
                 <div class="login-container" id="login-container" style="display: flex; flex-direction: column; justify-content: center; height: 100%;">
                     <h2 class="section-title" style="text-align: center;">Welcome Back</h2>
                     <p class="section-description" style="text-align: center;">Please login to access your shield.</p>
